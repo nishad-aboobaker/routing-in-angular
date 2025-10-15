@@ -1,0 +1,30 @@
+<div class="container">
+  <h1>Our Products</h1>
+
+  <!-- ✅ Only render when data is available -->
+  <div *ngIf="products?.length; else loading">
+    <div id="product-container">
+      <div class="product-item" *ngFor="let p of products">
+        <img [src]="p.thumbnail" alt="p.title" />
+        <h2>{{ p.title }}</h2>
+        <p class="description">{{ p.description }}</p>
+
+        <div class="rating">
+          <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9734;</span>
+        </div>
+
+        <p class="price">₹{{ p.price }}</p>
+
+        <div class="button-wrapper">
+          <button class="buy-now-btn">Buy Now</button>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading placeholder -->
+  <ng-template #loading>
+    <p>Loading products...</p>
+  </ng-template>
+</div>
